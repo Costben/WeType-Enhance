@@ -14,8 +14,8 @@ android {
         applicationId = "com.costben.wetypeenhance"
         minSdk = 31
         targetSdk = 37
-        versionCode = 65
-        versionName = "1.29.1-alpha5"
+        versionCode = 66
+        versionName = "1.29.1-alpha6"
     }
 
     buildTypes {
