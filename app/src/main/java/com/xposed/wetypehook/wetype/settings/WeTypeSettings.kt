@@ -105,6 +105,7 @@ object WeTypeSettings {
     const val KEY_CLIPBOARD_WATERFALL_MAX_HEIGHT_DP = "clipboard_waterfall_max_height_dp"
     // 微信输入法收到字母键码就会切进硬件键盘模式，窗口几何不再代表键盘区域。
     const val KEY_HIDE_BACKGROUND_IN_CANDIDATE_MODE = "hide_background_in_candidate_mode"
+    const val KEY_COMPOSING_CURSOR_EDIT_ENABLED = "composing_cursor_edit_enabled"
 
     // 剪贴板备份与恢复（独立读写，不进入 Snapshot）。
     const val KEY_BACKUP_LOCAL_FOLDER_URI = "clipboard_backup_local_folder_uri"
@@ -174,6 +175,7 @@ object WeTypeSettings {
 
     // 硬件键盘（悬浮候选条）模式下默认不画背板：那时任何几何都会盖住整屏或大半屏。
     const val DEFAULT_HIDE_BACKGROUND_IN_CANDIDATE_MODE = true
+    const val DEFAULT_COMPOSING_CURSOR_EDIT_ENABLED = true
 
     const val DEFAULT_QWERTY_GESTURE_ENABLED = true
     const val DEFAULT_T9_GESTURE_ENABLED = false
@@ -530,6 +532,7 @@ object WeTypeSettings {
         val clipboardWaterfallFlowEnabled: Boolean = DEFAULT_CLIPBOARD_WATERFALL_FLOW_ENABLED,
         val clipboardWaterfallMaxHeightDp: Int = DEFAULT_CLIPBOARD_WATERFALL_MAX_HEIGHT_DP,
         val hideBackgroundInCandidateMode: Boolean = DEFAULT_HIDE_BACKGROUND_IN_CANDIDATE_MODE,
+        val composingCursorEditEnabled: Boolean = DEFAULT_COMPOSING_CURSOR_EDIT_ENABLED,
         val qwertyGestureEnabled: Boolean = DEFAULT_QWERTY_GESTURE_ENABLED,
         val t9GestureEnabled: Boolean = DEFAULT_T9_GESTURE_ENABLED,
         val gestureThreshold: Int = DEFAULT_GESTURE_THRESHOLD,
@@ -588,6 +591,9 @@ object WeTypeSettings {
 
     fun isHideBackgroundInCandidateMode(context: Context): Boolean =
         readSnapshot(context).hideBackgroundInCandidateMode
+
+    fun isComposingCursorEditEnabled(context: Context): Boolean =
+        readSnapshot(context).composingCursorEditEnabled
 
     /**
      * 语音端点判定参数。识别服务跑在模块进程，读的就是模块自己那份偏好（由桥接写入），
@@ -733,6 +739,9 @@ object WeTypeSettings {
 
     fun isHideBackgroundInCandidateModeXposed(): Boolean =
         readSnapshotXposed().hideBackgroundInCandidateMode
+
+    fun isComposingCursorEditEnabledXposed(): Boolean =
+        readSnapshotXposed().composingCursorEditEnabled
 
     fun isQwertyGestureEnabledXposed(): Boolean = readSnapshotXposed().qwertyGestureEnabled
     fun isT9GestureEnabledXposed(): Boolean = readSnapshotXposed().t9GestureEnabled
@@ -1251,6 +1260,7 @@ object WeTypeSettings {
         clipboardWaterfallFlowEnabled: Boolean = DEFAULT_CLIPBOARD_WATERFALL_FLOW_ENABLED,
         clipboardWaterfallMaxHeightDp: Int = DEFAULT_CLIPBOARD_WATERFALL_MAX_HEIGHT_DP,
         hideBackgroundInCandidateMode: Boolean = DEFAULT_HIDE_BACKGROUND_IN_CANDIDATE_MODE,
+        composingCursorEditEnabled: Boolean = DEFAULT_COMPOSING_CURSOR_EDIT_ENABLED,
         qwertyGestureEnabled: Boolean = DEFAULT_QWERTY_GESTURE_ENABLED,
         t9GestureEnabled: Boolean = DEFAULT_T9_GESTURE_ENABLED,
         gestureThreshold: Int = DEFAULT_GESTURE_THRESHOLD,
@@ -1336,6 +1346,7 @@ object WeTypeSettings {
             clipboardWaterfallFlowEnabled = clipboardWaterfallFlowEnabled,
             clipboardWaterfallMaxHeightDp = sanitizeClipboardWaterfallMaxHeightDp(clipboardWaterfallMaxHeightDp),
             hideBackgroundInCandidateMode = hideBackgroundInCandidateMode,
+            composingCursorEditEnabled = composingCursorEditEnabled,
             qwertyGestureEnabled = qwertyGestureEnabled,
             t9GestureEnabled = t9GestureEnabled,
             gestureThreshold = gestureThreshold,
@@ -1437,6 +1448,7 @@ object WeTypeSettings {
             clipboardWaterfallFlowEnabled = current.clipboardWaterfallFlowEnabled,
             clipboardWaterfallMaxHeightDp = current.clipboardWaterfallMaxHeightDp,
             hideBackgroundInCandidateMode = current.hideBackgroundInCandidateMode,
+            composingCursorEditEnabled = current.composingCursorEditEnabled,
             qwertyGestureEnabled = current.qwertyGestureEnabled,
             t9GestureEnabled = current.t9GestureEnabled,
             gestureThreshold = current.gestureThreshold,
@@ -1713,6 +1725,7 @@ object WeTypeSettings {
         clipboardWaterfallFlowEnabled: Boolean = DEFAULT_CLIPBOARD_WATERFALL_FLOW_ENABLED,
         clipboardWaterfallMaxHeightDp: Int = DEFAULT_CLIPBOARD_WATERFALL_MAX_HEIGHT_DP,
         hideBackgroundInCandidateMode: Boolean = DEFAULT_HIDE_BACKGROUND_IN_CANDIDATE_MODE,
+        composingCursorEditEnabled: Boolean = DEFAULT_COMPOSING_CURSOR_EDIT_ENABLED,
         qwertyGestureEnabled: Boolean = DEFAULT_QWERTY_GESTURE_ENABLED,
         t9GestureEnabled: Boolean = DEFAULT_T9_GESTURE_ENABLED,
         gestureThreshold: Int = DEFAULT_GESTURE_THRESHOLD,
@@ -1801,6 +1814,7 @@ object WeTypeSettings {
             clipboardWaterfallFlowEnabled = clipboardWaterfallFlowEnabled,
             clipboardWaterfallMaxHeightDp = sanitizeClipboardWaterfallMaxHeightDp(clipboardWaterfallMaxHeightDp),
             hideBackgroundInCandidateMode = hideBackgroundInCandidateMode,
+            composingCursorEditEnabled = composingCursorEditEnabled,
             qwertyGestureEnabled = qwertyGestureEnabled,
             t9GestureEnabled = t9GestureEnabled,
             gestureThreshold = gestureThreshold.coerceIn(10, 48),
@@ -1964,6 +1978,7 @@ object WeTypeSettings {
             .putBoolean(KEY_CLIPBOARD_WATERFALL_FLOW, snapshot.clipboardWaterfallFlowEnabled)
             .putInt(KEY_CLIPBOARD_WATERFALL_MAX_HEIGHT_DP, snapshot.clipboardWaterfallMaxHeightDp)
             .putBoolean(KEY_HIDE_BACKGROUND_IN_CANDIDATE_MODE, snapshot.hideBackgroundInCandidateMode)
+            .putBoolean(KEY_COMPOSING_CURSOR_EDIT_ENABLED, snapshot.composingCursorEditEnabled)
             .putBoolean(KEY_QWERTY_GESTURE_ENABLED, snapshot.qwertyGestureEnabled)
             .putBoolean(KEY_T9_GESTURE_ENABLED, snapshot.t9GestureEnabled)
             .putInt(KEY_GESTURE_THRESHOLD, snapshot.gestureThreshold)
@@ -2161,6 +2176,7 @@ object WeTypeSettings {
         putBoolean(KEY_CLIPBOARD_WATERFALL_FLOW, clipboardWaterfallFlowEnabled)
         putInt(KEY_CLIPBOARD_WATERFALL_MAX_HEIGHT_DP, clipboardWaterfallMaxHeightDp)
         putBoolean(KEY_HIDE_BACKGROUND_IN_CANDIDATE_MODE, hideBackgroundInCandidateMode)
+        putBoolean(KEY_COMPOSING_CURSOR_EDIT_ENABLED, composingCursorEditEnabled)
         putBoolean(KEY_QWERTY_GESTURE_ENABLED, qwertyGestureEnabled)
         putBoolean(KEY_T9_GESTURE_ENABLED, t9GestureEnabled)
         putInt(KEY_GESTURE_THRESHOLD, gestureThreshold)
@@ -2338,6 +2354,10 @@ object WeTypeSettings {
             hideBackgroundInCandidateMode = getBoolean(
                 KEY_HIDE_BACKGROUND_IN_CANDIDATE_MODE,
                 defaults.hideBackgroundInCandidateMode
+            ),
+            composingCursorEditEnabled = getBoolean(
+                KEY_COMPOSING_CURSOR_EDIT_ENABLED,
+                defaults.composingCursorEditEnabled
             ),
             qwertyGestureEnabled = getBoolean(KEY_QWERTY_GESTURE_ENABLED, defaults.qwertyGestureEnabled),
             t9GestureEnabled = getBoolean(KEY_T9_GESTURE_ENABLED, defaults.t9GestureEnabled),
@@ -2632,6 +2652,10 @@ object WeTypeSettings {
                 KEY_HIDE_BACKGROUND_IN_CANDIDATE_MODE,
                 DEFAULT_HIDE_BACKGROUND_IN_CANDIDATE_MODE
             ),
+            composingCursorEditEnabled = getBoolean(
+                KEY_COMPOSING_CURSOR_EDIT_ENABLED,
+                DEFAULT_COMPOSING_CURSOR_EDIT_ENABLED
+            ),
             qwertyGestureEnabled = getBoolean(KEY_QWERTY_GESTURE_ENABLED, DEFAULT_QWERTY_GESTURE_ENABLED),
             t9GestureEnabled = getBoolean(KEY_T9_GESTURE_ENABLED, DEFAULT_T9_GESTURE_ENABLED),
             gestureThreshold = getInt(KEY_GESTURE_THRESHOLD, DEFAULT_GESTURE_THRESHOLD).coerceIn(10, 48),
@@ -2747,6 +2771,7 @@ object WeTypeSettings {
         clipboardWaterfallFlowEnabled = DEFAULT_CLIPBOARD_WATERFALL_FLOW_ENABLED,
         clipboardWaterfallMaxHeightDp = DEFAULT_CLIPBOARD_WATERFALL_MAX_HEIGHT_DP,
         hideBackgroundInCandidateMode = DEFAULT_HIDE_BACKGROUND_IN_CANDIDATE_MODE,
+        composingCursorEditEnabled = DEFAULT_COMPOSING_CURSOR_EDIT_ENABLED,
         qwertyGestureEnabled = DEFAULT_QWERTY_GESTURE_ENABLED,
         t9GestureEnabled = DEFAULT_T9_GESTURE_ENABLED,
         gestureThreshold = DEFAULT_GESTURE_THRESHOLD,
@@ -2826,6 +2851,7 @@ object WeTypeSettings {
             contains(KEY_CLIPBOARD_SEARCH_CLEAR_ON_BACK) ||
             contains(KEY_CLIPBOARD_IMAGE_MAX_COUNT) ||
             contains(KEY_CLIPBOARD_IMAGE_MAX_SIZE_MB) ||
+            contains(KEY_COMPOSING_CURSOR_EDIT_ENABLED) ||
             contains(KEY_QWERTY_GESTURE_ENABLED) ||
             contains(KEY_T9_GESTURE_ENABLED) ||
             contains(KEY_GESTURE_THRESHOLD) ||

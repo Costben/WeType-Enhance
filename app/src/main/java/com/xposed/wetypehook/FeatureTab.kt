@@ -32,6 +32,8 @@ internal fun LazyListScope.FeatureTabContent(
     onDisableHotUpdateChange: (Boolean) -> Unit,
     hideBackgroundInCandidateMode: Boolean,
     onHideBackgroundInCandidateModeChange: (Boolean) -> Unit,
+    composingCursorEditEnabled: Boolean,
+    onComposingCursorEditEnabledChange: (Boolean) -> Unit,
     receiveAlpha: Boolean,
     onReceiveAlphaChange: (Boolean) -> Unit,
     activationStatus: ModuleActivationTracker.ActivationStatus,
@@ -97,6 +99,24 @@ internal fun LazyListScope.FeatureTabContent(
                     summary = "软键盘收成悬浮候选栏时隐藏背景，避免盖住整屏",
                     checked = hideBackgroundInCandidateMode,
                     onCheckedChange = onHideBackgroundInCandidateModeChange
+                )
+            }
+        }
+    }
+
+    // 4.5. 拼音编辑增强卡片
+    item {
+        SmallTitle(text = "输入体验")
+        Card(
+            modifier = Modifier.padding(horizontal = 16.dp),
+            insideMargin = PaddingValues(0.dp)
+        ) {
+            Column {
+                SwitchPreference(
+                    title = "输入框内拼音光标编辑",
+                    summary = "候选上屏时点击输入框或左右滑动键盘移动光标并插入删除",
+                    checked = composingCursorEditEnabled,
+                    onCheckedChange = onComposingCursorEditEnabledChange
                 )
             }
         }

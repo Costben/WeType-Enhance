@@ -291,6 +291,8 @@ private fun WeTypeSettingsState.WeTypeSettingsScaffold() {
                                     onDisableHotUpdateChange = { disableHotUpdate = it },
                                     hideBackgroundInCandidateMode = hideBackgroundInCandidateMode,
                                     onHideBackgroundInCandidateModeChange = { hideBackgroundInCandidateMode = it },
+                                    composingCursorEditEnabled = composingCursorEditEnabled,
+                                    onComposingCursorEditEnabledChange = { composingCursorEditEnabled = it },
                                     receiveAlpha = receiveAlpha,
                                     onReceiveAlphaChange = { enabled ->
                                         receiveAlpha = enabled

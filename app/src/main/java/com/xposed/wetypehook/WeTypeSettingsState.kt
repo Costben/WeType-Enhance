@@ -336,6 +336,7 @@ internal class WeTypeSettingsState(
     var clipboardWaterfallFlowEnabled by mutableStateOf(snapshot.clipboardWaterfallFlowEnabled)
     var clipboardWaterfallMaxHeightDp by mutableIntStateOf(snapshot.clipboardWaterfallMaxHeightDp)
     var hideBackgroundInCandidateMode by mutableStateOf(snapshot.hideBackgroundInCandidateMode)
+    var composingCursorEditEnabled by mutableStateOf(snapshot.composingCursorEditEnabled)
     var qwertyGestureEnabled by mutableStateOf(snapshot.qwertyGestureEnabled)
     var t9GestureEnabled by mutableStateOf(snapshot.t9GestureEnabled)
     var gestureThreshold by mutableIntStateOf(snapshot.gestureThreshold)
@@ -862,6 +863,7 @@ internal class WeTypeSettingsState(
             clipboardWaterfallFlowEnabled = clipboardWaterfallFlowEnabled,
             clipboardWaterfallMaxHeightDp = clipboardWaterfallMaxHeightDp,
             hideBackgroundInCandidateMode = hideBackgroundInCandidateMode,
+            composingCursorEditEnabled = composingCursorEditEnabled,
             qwertyGestureEnabled = qwertyGestureEnabled,
             t9GestureEnabled = t9GestureEnabled,
             gestureThreshold = gestureThreshold,
@@ -972,6 +974,7 @@ internal class WeTypeSettingsState(
         clipboardWaterfallFlowEnabled = WeTypeSettings.DEFAULT_CLIPBOARD_WATERFALL_FLOW_ENABLED
         clipboardWaterfallMaxHeightDp = WeTypeSettings.DEFAULT_CLIPBOARD_WATERFALL_MAX_HEIGHT_DP
         hideBackgroundInCandidateMode = WeTypeSettings.DEFAULT_HIDE_BACKGROUND_IN_CANDIDATE_MODE
+        composingCursorEditEnabled = WeTypeSettings.DEFAULT_COMPOSING_CURSOR_EDIT_ENABLED
         qwertyGestureEnabled = WeTypeSettings.DEFAULT_QWERTY_GESTURE_ENABLED
         t9GestureEnabled = WeTypeSettings.DEFAULT_T9_GESTURE_ENABLED
         gestureThreshold = WeTypeSettings.DEFAULT_GESTURE_THRESHOLD

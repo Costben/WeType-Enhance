@@ -25,6 +25,7 @@ import android.widget.PopupWindow
 import com.xposed.wetypehook.oplus.OplusAiWriterHooks
 import com.xposed.wetypehook.wetype.hook.WeTypeClipboardHooks
 import com.xposed.wetypehook.wetype.hook.WeTypeClipboardImagePreviewHooks
+import com.xposed.wetypehook.wetype.hook.WeTypeComposingCursorHooks
 import com.xposed.wetypehook.wetype.hook.WeTypeGestureHooks
 import com.xposed.wetypehook.wetype.hook.WeTypeKeyLabelHooks
 import com.xposed.wetypehook.wetype.hook.WeTypeResourceHooks
@@ -422,6 +423,9 @@ class MainHook : XposedModule() {
         HookEnvironment.withHookScope("wetype.toolbar-icon") { WeTypeResourceHooks.hookToolbarIconBackground() }
         HookEnvironment.withHookScope("wetype.clipboard") { WeTypeClipboardHooks.install(sourceDir, classLoader) }
         HookEnvironment.withHookScope("wetype.gesture") { WeTypeGestureHooks.install(sourceDir, classLoader) }
+        HookEnvironment.withHookScope("wetype.composing-cursor") {
+            WeTypeComposingCursorHooks.install(sourceDir, classLoader)
+        }
         HookEnvironment.withHookScope("wetype.keylabel") { WeTypeKeyLabelHooks.install(sourceDir, classLoader) }
         HookEnvironment.withHookScope("wetype.toolbar-aiwriter") {
             WeTypeToolbarAiWriterHooks.install(sourceDir, classLoader)

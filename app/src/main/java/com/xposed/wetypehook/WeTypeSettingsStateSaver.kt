@@ -76,6 +76,7 @@ internal fun WeTypeSettingsState.toSavedStateMap(): Map<String, Any> = mapOf(
     "clipboardImageMaxSizeMb" to clipboardImageMaxSizeMb,
     "clipboardWaterfallFlowEnabled" to clipboardWaterfallFlowEnabled,
     "hideBackgroundInCandidateMode" to hideBackgroundInCandidateMode,
+    "composingCursorEditEnabled" to composingCursorEditEnabled,
     "clipboardWaterfallMaxHeightDp" to clipboardWaterfallMaxHeightDp,
     "qwertyGestureEnabled" to qwertyGestureEnabled,
     "t9GestureEnabled" to t9GestureEnabled,
@@ -225,6 +226,8 @@ private fun WeTypeSettingsState.restoreFromSavedStateMap(saved: Map<String, Any?
         ?: clipboardWaterfallFlowEnabled
     hideBackgroundInCandidateMode = saved["hideBackgroundInCandidateMode"] as? Boolean
         ?: hideBackgroundInCandidateMode
+    composingCursorEditEnabled = saved["composingCursorEditEnabled"] as? Boolean
+        ?: composingCursorEditEnabled
     clipboardWaterfallMaxHeightDp = saved["clipboardWaterfallMaxHeightDp"] as? Int
         ?: clipboardWaterfallMaxHeightDp
     qwertyGestureEnabled = saved["qwertyGestureEnabled"] as? Boolean ?: qwertyGestureEnabled

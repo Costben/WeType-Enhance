@@ -31,6 +31,7 @@ class SettingsAutoSaveFingerprintTest {
             "toolbarIconBgOpacity" to 44,
             "gestureThreshold" to 21,
             "showGestureKeyLabels" to false,
+            "composingCursorEditEnabled" to true,
             "fontMode" to 2,
         ).forEach { (key, value) ->
             val changed = LinkedHashMap(base).apply { this[key] = value }
@@ -107,6 +108,7 @@ class SettingsAutoSaveFingerprintTest {
         "toolbarIconBgOpacity" to 200,
         "gestureThreshold" to 20,
         "showGestureKeyLabels" to true,
+        "composingCursorEditEnabled" to false,
         "fontMode" to 0,
         "currentModeIsDark" to false,
         "appearancePreviewPinned" to false,
